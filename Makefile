@@ -31,7 +31,9 @@ help:
 	@echo "  make serve-chat      Run OpenAI-compatible /v1/chat/completions server"
 	@echo "  make serve-embed     Run OpenAI-compatible /v1/embeddings server"
 	@echo "  make test-chat       Smoke-test chat server"
+	@echo "  make chat            Open tiny terminal chat client"
 	@echo "  make test-embed      Smoke-test embedding server"
+	@echo "  make embed           Open tiny terminal embedding client"
 	@echo "  make clean-models    Delete local models"
 	@echo ""
 	@echo "Override examples:"
@@ -83,12 +85,24 @@ test-chat:
 		-d '{"model":"$(CHAT_ALIAS)","messages":[{"role":"user","content":"Say hello from llama.cpp in one short sentence."}]}' \
 		| jq
 
+.PHONY: chat
+chat:
+	node scripts/chat.mjs \
+		--base-url "http://$(CHAT_HOST):$(CHAT_PORT)/v1" \
+		--model "$(CHAT_ALIAS)"
+
 .PHONY: test-embed
 test-embed:
 	curl -sS "http://$(EMBED_HOST):$(EMBED_PORT)/v1/embeddings" \
 		-H "Content-Type: application/json" \
 		-d '{"model":"$(EMBED_ALIAS)","input":"The player can double jump after collecting boots."}' \
 		| jq '{model: .model, embedding_dimensions: (.data[0].embedding | length)}'
+
+.PHONY: embed
+embed:
+	node scripts/embed.mjs \
+		--base-url "http://$(EMBED_HOST):$(EMBED_PORT)/v1" \
+		--model "$(EMBED_ALIAS)"
 
 .PHONY: clean-models
 clean-models:

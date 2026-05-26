@@ -53,6 +53,25 @@ nix develop
 make test-chat
 ```
 
+Or open a tiny terminal chat client:
+
+```bash
+make chat
+```
+
+The chat client streams answers by default using OpenAI-compatible SSE. To disable streaming:
+
+```bash
+node scripts/chat.mjs --no-stream
+```
+
+Commands inside the chat client:
+
+```text
+/reset   clear conversation history
+/exit    quit
+```
+
 Endpoint:
 
 ```text
@@ -74,6 +93,20 @@ Terminal 2:
 nix develop
 make test-embed
 ```
+
+Or open a tiny terminal embedding client:
+
+```bash
+make embed
+```
+
+Single input mode:
+
+```bash
+node scripts/embed.mjs --input "The player can double jump after collecting boots."
+```
+
+The client prints the returned model, vector dimensions, first few values, and Euclidean norm.
 
 Endpoint:
 

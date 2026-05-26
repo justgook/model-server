@@ -24,6 +24,7 @@
             pkgs.curl
             pkgs.gnumake
             pkgs.jq
+            pkgs.nodejs_24
             pkgs.sqlite
           ];
 
