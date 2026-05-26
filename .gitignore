@@ -1,0 +1,20 @@
+# Local model weights / generated runtime data
+/models/
+*.gguf
+*.gguf.*
+
+# llama.cpp runtime/cache artifacts
+.cache/
+*.log
+*.pid
+
+# Nix/dev artifacts
+.direnv/
+.envrc
+result
+result-*
+
+# OS/editor
+.DS_Store
+.idea/
+.vscode/
