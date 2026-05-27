@@ -126,6 +126,27 @@ make model-chat \
 make serve-chat CHAT_MODEL=./models/my-chat.gguf
 ```
 
+You can also let `llama-server` pull a GGUF directly from Hugging Face:
+
+```bash
+make serve-chat CHAT_HF_REPO=ggml-org/Qwen3.6-27B-GGUF:Q8_0
+```
+
+Qwen3.6-27B shortcut:
+
+```bash
+make serve-qwen36-27b
+```
+
+Qwen3.6-27B has a multimodal projector file (`mmproj-...gguf`) in the GGUF repo.
+For text chat, the shortcut passes `--no-mmproj` so llama.cpp only downloads the
+main model. If you need multimodal support, run `serve-chat` directly without
+that flag or override `CHAT_EXTRA_ARGS`.
+
+Note: `CHAT_MODEL_URL` must point at a `.gguf` file. The upstream
+`Qwen/Qwen3.6-27B` repo contains the base model weights, not a llama.cpp GGUF;
+use a GGUF repo such as `ggml-org/Qwen3.6-27B-GGUF` instead.
+
 Embedding example:
 
 ```bash
@@ -138,7 +159,8 @@ make serve-embed EMBED_MODEL=./models/my-embed.gguf EMBED_POOLING=mean
 
 ## Notes
 
-- `serve-chat` depends on `$(CHAT_MODEL)`, so missing models are downloaded automatically.
+- `serve-chat` depends on `$(CHAT_MODEL)`, so missing local models are downloaded automatically.
+- If `CHAT_HF_REPO` is set, `serve-chat` uses llama.cpp `-hf` instead of `CHAT_MODEL`/`CHAT_MODEL_URL`.
 - `serve-embed` depends on `$(EMBED_MODEL)`, so missing models are downloaded automatically.
 - Keep index/query embedding model, pooling, and preprocessing consistent.
 - For larger models, adjust `CHAT_CTX`, `CHAT_GPU_LAYERS`, and model choice.
