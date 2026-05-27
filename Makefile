@@ -78,7 +78,7 @@ serve-chat: $(if $(CHAT_HF_REPO),,$(CHAT_MODEL))
 		$(CHAT_EXTRA_ARGS)
 
 serve-qwen36-27b:
-	$(MAKE) serve-chat CHAT_HF_REPO="$(QWEN36_27B_HF_REPO)" CHAT_ALIAS="$(QWEN36_27B_HF_REPO)" CHAT_EXTRA_ARGS="--no-mmproj $(CHAT_EXTRA_ARGS)"
+	$(MAKE) serve-chat CHAT_CTX=262144 CHAT_HF_REPO="$(QWEN36_27B_HF_REPO)" CHAT_ALIAS="$(QWEN36_27B_HF_REPO)" CHAT_EXTRA_ARGS="--no-mmproj $(CHAT_EXTRA_ARGS)"
 
 .PHONY: serve-embed
 serve-embed: $(EMBED_MODEL)
