@@ -157,6 +157,18 @@ make model-embed \
 make serve-embed EMBED_MODEL=./models/my-embed.gguf EMBED_POOLING=mean
 ```
 
+## Cleanup
+
+`make clean` fully removes disposable `build.nosync/`, `tools/` and
+`gams_modules/`, including unmarked/stale downloads. Node.js 24 and Git are
+required. All trees are preflighted before deletion; tracked paths, non-directory
+roots and symlinks (including nested/dangling links) are refused. Never store
+authored files or irreplaceable data there. `make test-clean` checks isolated fixtures.
+
+`models/`, custom model paths and llama.cpp external caches are excluded.
+The existing explicit `make clean-models` command remains separate and unchanged;
+it deletes `MODELS_DIR`. Neither command stops running servers.
+
 ## Notes
 
 - `serve-chat` depends on `$(CHAT_MODEL)`, so missing local models are downloaded automatically.

@@ -41,6 +41,7 @@ help:
 	@echo "  make chat            Open tiny terminal chat client"
 	@echo "  make test-embed      Smoke-test embedding server"
 	@echo "  make embed           Open tiny terminal embedding client"
+	@echo "  make clean           Delete disposable build/tool/Unit trees"
 	@echo "  make clean-models    Delete local models"
 	@echo ""
 	@echo "Override examples:"
@@ -119,3 +120,11 @@ embed:
 .PHONY: clean-models
 clean-models:
 	rm -rf "$(MODELS_DIR)"
+
+.PHONY: clean
+clean:
+	node scripts/clean.mjs
+
+.PHONY: test-clean
+test-clean:
+	node --test test/clean.test.mjs
