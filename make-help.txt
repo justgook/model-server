@@ -1,0 +1,18 @@
+Targets:
+  make models          Download chat + embedding models if missing
+  make model-chat      Download chat model if missing
+  make model-embed     Download embedding model if missing
+  make serve-chat      Run OpenAI-compatible /v1/chat/completions server
+  make serve-qwen36-27b Run Qwen3.6-27B via llama.cpp HF repo
+  make serve-embed     Run OpenAI-compatible /v1/embeddings server
+  make test-chat       Smoke-test chat server
+  make chat            Open tiny terminal chat client
+  make test-embed      Smoke-test embedding server
+  make embed           Open tiny terminal embedding client
+  make clean           Delete disposable build/tool/Unit trees
+  make clean-models    Delete local models
+
+Override examples:
+  make serve-chat CHAT_MODEL=./models/my-chat.gguf
+  make serve-chat CHAT_HF_REPO=ggml-org/Qwen3.6-27B-GGUF:Q8_0
+  make model-chat CHAT_MODEL_URL=https://... CHAT_MODEL_NAME=my-chat.gguf

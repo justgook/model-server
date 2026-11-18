@@ -28,26 +28,11 @@ EMBED_GPU_LAYERS ?= 999
 EMBED_POOLING ?= mean
 EMBED_ALIAS ?= local-embed
 
-.PHONY: help
+.PHONY: all help
+all: help
+
 help:
-	@echo "Targets:"
-	@echo "  make models          Download chat + embedding models if missing"
-	@echo "  make model-chat      Download chat model if missing"
-	@echo "  make model-embed     Download embedding model if missing"
-	@echo "  make serve-chat      Run OpenAI-compatible /v1/chat/completions server"
-	@echo "  make serve-qwen36-27b Run Qwen3.6-27B via llama.cpp HF repo"
-	@echo "  make serve-embed     Run OpenAI-compatible /v1/embeddings server"
-	@echo "  make test-chat       Smoke-test chat server"
-	@echo "  make chat            Open tiny terminal chat client"
-	@echo "  make test-embed      Smoke-test embedding server"
-	@echo "  make embed           Open tiny terminal embedding client"
-	@echo "  make clean           Delete disposable build/tool/Unit trees"
-	@echo "  make clean-models    Delete local models"
-	@echo ""
-	@echo "Override examples:"
-	@echo "  make serve-chat CHAT_MODEL=./models/my-chat.gguf"
-	@echo "  make serve-chat CHAT_HF_REPO=ggml-org/Qwen3.6-27B-GGUF:Q8_0"
-	@echo "  make model-chat CHAT_MODEL_URL=https://... CHAT_MODEL_NAME=my-chat.gguf"
+	@cat "$(dir $(lastword $(MAKEFILE_LIST)))make-help.txt"
 
 .PHONY: models model-chat model-embed
 models: model-chat model-embed
@@ -72,10 +57,8 @@ $(EMBED_MODEL): | $(MODELS_DIR)/.dir
 serve-chat: $(if $(CHAT_HF_REPO),,$(CHAT_MODEL))
 	llama-server \
 		$(if $(CHAT_HF_REPO),-hf "$(CHAT_HF_REPO)",-m "$(CHAT_MODEL)") \
-		--host "$(CHAT_HOST)" \
-		--port "$(CHAT_PORT)" \
-		--ctx-size "$(CHAT_CTX)" \
-		--gpu-layers "$(CHAT_GPU_LAYERS)" \
+		--host "$(CHAT_HOST)" --port "$(CHAT_PORT)" \
+		--ctx-size "$(CHAT_CTX)" --gpu-layers "$(CHAT_GPU_LAYERS)" \
 		$(CHAT_EXTRA_ARGS)
 
 serve-qwen36-27b:
@@ -83,12 +66,9 @@ serve-qwen36-27b:
 
 .PHONY: serve-embed
 serve-embed: $(EMBED_MODEL)
-	llama-server \
-		-m "$(EMBED_MODEL)" \
-		--host "$(EMBED_HOST)" \
-		--port "$(EMBED_PORT)" \
-		--embeddings \
-		--pooling "$(EMBED_POOLING)" \
+	llama-server -m "$(EMBED_MODEL)" \
+		--host "$(EMBED_HOST)" --port "$(EMBED_PORT)" \
+		--embeddings --pooling "$(EMBED_POOLING)" \
 		--gpu-layers "$(EMBED_GPU_LAYERS)"
 
 .PHONY: test-chat
@@ -125,6 +105,8 @@ clean-models:
 clean:
 	node scripts/clean.mjs
 
-.PHONY: test-clean
+.PHONY: test test-clean
+test: test-clean
+
 test-clean:
 	node --test test/clean.test.mjs
